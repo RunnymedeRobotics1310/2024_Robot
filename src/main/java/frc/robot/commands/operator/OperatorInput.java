@@ -6,9 +6,7 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.CancelCommand;
-import frc.robot.commands.arm.ReverseNoteCommand;
-import frc.robot.commands.arm.ShootCommand;
-import frc.robot.commands.arm.StartIntakeCommand;
+import frc.robot.commands.arm.*;
 import frc.robot.commands.swervedrive.ZeroGyroCommand;
 import frc.robot.subsystems.ArmSubsystem;
 import frc.robot.subsystems.lighting.LightingSubsystem;
@@ -183,7 +181,9 @@ public class OperatorInput {
         new Trigger(() -> driverController.getXButton() && isShift())
             .onTrue(new ShootCommand(1, arm, lighting));
 
-        new Trigger(() -> driverController.getXButton() && !isShift())
+        new Trigger(() -> driverController.getXButton() && !isShift()).onTrue(new CompactFromIntakeCommand(arm, true));
+
+        new Trigger(() -> driverController.getXButton() && !isShift() && false)
             .onTrue(new ShootCommand(0.2, arm, lighting));
 
         // close shoot
@@ -199,6 +199,10 @@ public class OperatorInput {
             .onTrue(new ShootCommand(0.3, arm, lighting));
 
 
+        new Trigger(() -> driverController.getPOV() == 180).onTrue(new EjectNoteCommand(arm));
+
+        //go long
+        new Trigger(() -> driverController.getPOV() == 0).onTrue(new TheGoLongShot(arm, drive));
 
         //
         // OPERATOR CONTROLLER BINDINGS

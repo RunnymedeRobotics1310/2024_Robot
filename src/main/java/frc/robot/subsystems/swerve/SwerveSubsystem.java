@@ -4,6 +4,7 @@ import static ca.team1310.swerve.utils.SwerveUtils.difference;
 import static ca.team1310.swerve.utils.SwerveUtils.normalizeDegrees;
 import static frc.robot.Constants.FieldConstants.FIELD_EXTENT_METRES_X;
 import static frc.robot.Constants.FieldConstants.FIELD_EXTENT_METRES_Y;
+import static frc.robot.Constants.Swerve.Chassis.MAX_TRANSLATION_ACCELERATION_MPS2;
 
 import ca.team1310.swerve.RunnymedeSwerveDrive;
 import ca.team1310.swerve.SwerveTelemetry;
@@ -34,8 +35,8 @@ public class SwerveSubsystem extends SubsystemBase {
         this.drive = new GyroAwareSwerveDrive(config.coreConfig(), config.gyroConfig());
         this.config = config;
         this.maxTranslationSpeedMPS = config.coreConfig().maxAttainableTranslationSpeedMetresPerSecond();
-        this.xLimiter = new SlewRateLimiter(this.config.translationConfig().maxAccelMPS2());
-        this.yLimiter = new SlewRateLimiter(this.config.translationConfig().maxAccelMPS2());
+        this.xLimiter = new SlewRateLimiter(MAX_TRANSLATION_ACCELERATION_MPS2);
+        this.yLimiter = new SlewRateLimiter(MAX_TRANSLATION_ACCELERATION_MPS2);
         this.omegaLimiter = new SlewRateLimiter(config.rotationConfig().maxAccelerationRadPS2());
         headingPIDController = new PIDController(
             config.rotationConfig().headingP(),

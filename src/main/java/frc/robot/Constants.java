@@ -223,7 +223,7 @@ public final class Constants {
       // todo: this needs to be increased
       public static final Rotation2d ROTATION_SLOW_ZONE = Rotation2d.fromDegrees(35);
       public static final Rotation2d MIN_ROTATIONAL_VELOCITY_PER_SEC = Rotation2d.fromDegrees(45);
-      public static final Rotation2d MAX_ROTATIONAL_VELOCITY_PER_SEC = Rotation2d.fromDegrees(360);
+      public static final Rotation2d MAX_ROTATIONAL_VELOCITY_PER_SEC = Rotation2d.fromDegrees(720);
       public static final Rotation2d MAX_ROTATIONAL_JUMP_VELOCITY_PER_SEC =
           Rotation2d.fromDegrees(180);
       public static final double MAX_ROTATION_ACCELERATION_RAD_PER_SEC2 =
@@ -250,7 +250,7 @@ public final class Constants {
        * <p>Practically speaking 4.42 m/s is a good max, but consider 1-2 for development and 2-3
        * for competitions.
        */
-      public static final double MAX_TRANSLATION_SPEED_MPS = MAX_MODULE_SPEED_MPS * 1.00;
+      public static final double MAX_TRANSLATION_SPEED_MPS = MAX_MODULE_SPEED_MPS * 2.50;
 
       public static final double NOTE_PICKUP_TRANSLATION_SPEED_MPS = 2;
 
@@ -263,13 +263,13 @@ public final class Constants {
 
       public static final double TRANSLATION_TOLERANCE_METRES = 0.02;
       public static final double DECEL_FROM_MAX_TO_STOP_DIST_METRES = 1.9;
-      public static final double MAX_TRANSLATION_ACCELERATION_MPS2 = 12;
+      public static final double MAX_TRANSLATION_ACCELERATION_MPS2 = 9;
 
       /**
        * Standard drive speed factor. Regular teleop drive will use this factor of the max
        * translational speed.
        */
-      public static final double GENERAL_SPEED_FACTOR = .4;
+      public static final double GENERAL_SPEED_FACTOR = 1.4;
 
       /**
        * Maximum drive speed factor. When boosting, this factor will be multiplied against the max
