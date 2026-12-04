@@ -164,7 +164,7 @@ public class OperatorInput {
 
         // human intake
         new Trigger(() -> (driverController.getLeftTriggerAxis() > 0.5/* || driverController.getRightTriggerAxis() > 0.5*/))
-            .onTrue(new ReverseNoteCommand(arm));
+            .whileTrue(new ReverseNoteCommand(arm));
 
         // start intake
         new Trigger(() -> driverController.getRightTriggerAxis() > 0.5)
